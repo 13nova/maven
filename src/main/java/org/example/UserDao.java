@@ -4,9 +4,9 @@ import java.util.List;
 
 public  interface UserDao {
     User save(User user);
-    User findById(int Id);
+    User findById(int id);
     List<User> findAll();
     void update(User user);
-    void deleteById(int Id);
+    void deleteById(int id);
 
 }

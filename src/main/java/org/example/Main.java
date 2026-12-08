@@ -12,7 +12,7 @@ public class Main {
         String user;
         String password;
 
-        try(Scanner scanner = new Scanner(System.in);) {
+        try(Scanner scanner = new Scanner(System.in)) {
             System.out.println("Авторизация: " + "\nДля доступа авторизируйтесь через консоль.");
             System.out.println("Введите логин: ");
             user = scanner.nextLine();
@@ -36,24 +36,12 @@ public class Main {
             System.out.println("Тестировка работы системы...");
             System.out.println("1. save()");
             User newUser = new User();
-            if(userDao.findAll() == null) {
+            newUser.setName("Павел");
+            newUser.setEmail("13nova@mail.ru");
+            userDao.save(newUser);
 
-                newUser.setName("Павел");
-                newUser.setEmail("13nova@mail.ru");
-                userDao.save(newUser);
-
-                System.out.println("Пользователь сохранён. Присвоенный ID: " + newUser.getId() + "\n");
-                System.out.println("1. save() DONE");
-            } else {
-                System.out.println("Пользователь с id = 1 уже существует");
-                userDao.deleteById(1);
-                newUser.setName("Павел");
-                newUser.setEmail("13nova@mail.ru");
-                userDao.save(newUser);
-
-                System.out.println("Пользователь сохранён. Присвоенный ID: " + newUser.getId() + "\n");
-                System.out.println("1. save() DONE");
-            }
+            System.out.println("Пользователь сохранён. Присвоенный ID: " + newUser.getId() + "\n");
+            System.out.println("1. save() DONE");
 
             System.out.println("2.findById()");
             User foundUser = userDao.findById(newUser.getId());

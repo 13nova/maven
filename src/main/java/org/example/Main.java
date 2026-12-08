@@ -5,12 +5,20 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.SQLOutput;
 import java.util.List;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         String url = "jdbc:mysql://localhost:3306/users_db?serverTimezone=UTC";
-        String user = "Admin";
-        String password = "Killyou2";
+        System.out.println("Авторизация: " + "\nДля доступа авторизируйтесь через консоль.");
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Введите логин: ");
+
+        String user = scanner.nextLine();
+
+        Scanner scanner1 = new Scanner(System.in);
+        System.out.println("Введите пароль:");
+        String password = scanner1.nextLine();
 
         System.out.println("Подключение к локальной базе данных...");
 

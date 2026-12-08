@@ -3,39 +3,58 @@ package org.example;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-import java.sql.SQLOutput;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         String url = "jdbc:mysql://localhost:3306/users_db?serverTimezone=UTC";
-        System.out.println("Авторизация: " + "\nДля доступа авторизируйтесь через консоль.");
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Введите логин: ");
+        String user;
+        String password;
 
-        String user = scanner.nextLine();
+        try(Scanner scanner = new Scanner(System.in);) {
+            System.out.println("Авторизация: " + "\nДля доступа авторизируйтесь через консоль.");
+            System.out.println("Введите логин: ");
+            user = scanner.nextLine();
+            System.out.println("Введите пароль:");
+            password = scanner.nextLine();
 
-        Scanner scanner1 = new Scanner(System.in);
-        System.out.println("Введите пароль:");
-        String password = scanner1.nextLine();
-
-        System.out.println("Подключение к локальной базе данных...");
+            System.out.println("Подключение к локальной базе данных...");
+        }
 
         try(Connection connection = DriverManager.getConnection(url, user, password)) {
             System.out.println("Подключение успешно установлено!");
+            try (java.sql.Statement stmt = connection.createStatement()) {
+                stmt.execute("TRUNCATE TABLE users");
+                System.out.println("База данных очищена. Счетчик ID сброшен.");
+            } catch (SQLException e) {
+                System.err.println("Не удалось очистить базу: " + e.getMessage());
+            }
 
             UserDao userDao = new JdbcUserDao(connection);
 
             System.out.println("Тестировка работы системы...");
             System.out.println("1. save()");
             User newUser = new User();
-            newUser.setName("Павел");
-            newUser.setEmail("13nova@mail.ru");
-            userDao.save(newUser);
+            if(userDao.findAll() == null) {
 
-            System.out.println("Пользователь сохранён. Присвоенный ID: " + newUser.getId() + "\n");
-            System.out.println("1. save() DONE");
+                newUser.setName("Павел");
+                newUser.setEmail("13nova@mail.ru");
+                userDao.save(newUser);
+
+                System.out.println("Пользователь сохранён. Присвоенный ID: " + newUser.getId() + "\n");
+                System.out.println("1. save() DONE");
+            } else {
+                System.out.println("Пользователь с id = 1 уже существует");
+                userDao.deleteById(1);
+                newUser.setName("Павел");
+                newUser.setEmail("13nova@mail.ru");
+                userDao.save(newUser);
+
+                System.out.println("Пользователь сохранён. Присвоенный ID: " + newUser.getId() + "\n");
+                System.out.println("1. save() DONE");
+            }
 
             System.out.println("2.findById()");
             User foundUser = userDao.findById(newUser.getId());

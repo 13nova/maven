@@ -2,7 +2,6 @@ package org.example;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
 import java.util.List;
 
 
@@ -16,7 +15,7 @@ public class Main {
 
             em.getTransaction().begin();
 
-            try{
+            try {
                 UserDao userDao = new HibernateUserDao(em);
                 System.out.println("Начало теста Hibernate");
 
@@ -27,7 +26,9 @@ public class Main {
                 User foundUser = userDao.findById(newUser.getId());
                 System.out.println("Найден: " + foundUser);
 
-                foundUser.setName("Павел Борисович");
+                if (foundUser != null) {
+                    foundUser.setName("Павел Борисович");
+                }
                 System.out.println("Имя изменено в памяти. Hibernate сделает update при commit");
 
                 List<User> allUsers = userDao.findAll();

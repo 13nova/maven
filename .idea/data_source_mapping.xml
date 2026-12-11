@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
-    <file url="file://$PROJECT_DIR$/src/main/java/org/example/JdbcUserDao.java" value="cfc63ece-80e4-46bd-9425-b6ca4f9cb587" />
     <file url="file://$PROJECT_DIR$/src/main/java/org/example/Main.java" value="cfc63ece-80e4-46bd-9425-b6ca4f9cb587" />
   </component>
 </project>
